@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Video to GIF Converter
 
-## Getting Started
+A modern web application to convert videos to GIF format.
 
-First, run the development server:
+## 🚀 Quick Start
+
+### Frontend (Next.js)
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Backend (FastAPI)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Navigate to api folder
+cd api
 
-## Learn More
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 
-To learn more about Next.js, take a look at the following resources:
+# Install dependencies
+pip install -r requirements.txt
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Run server
+cd api
+uvicorn main:app --reload
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+API will be available at [http://localhost:8000](http://localhost:8000)
 
-## Deploy on Vercel
+## 📦 Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Frontend on Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push your code to GitHub
+2. Connect your repo to [Vercel](https://vercel.com)
+3. Add environment variable: `NEXT_PUBLIC_API_URL` pointing to your backend
+4. Deploy!
+
+### Backend Options
+
+Since moviepy requires FFmpeg, deploy the backend on:
+- **Railway** - `railway init` then `railway up`
+- **Render** - Create a new Web Service
+- **Your own server** - Run with `uvicorn main:app --host 0.0.0.0 --port 8000`
+
+## 🎨 Features
+
+- 📹 Video to GIF conversion
+- 🌓 Purple dark/light mode
+- ⚡ Fast processing
+- 📊 Adjustable settings (duration, FPS, width)
+- 📁 Drag & drop upload
+- 💾 Easy download
+
+## 🛠️ Tech Stack
+
+- **Frontend**: Next.js 16, React 19, Tailwind CSS 4, TypeScript
+- **Backend**: FastAPI, MoviePy, Python
